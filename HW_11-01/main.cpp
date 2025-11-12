@@ -4,7 +4,7 @@
 template<typename T>
 std::vector<T>& move_vectors(std::vector<T>& destination, std::vector<T>& source)
 {
-	destination = std::move(source);
+	std::swap(destination, source);
 	return destination;
 }
 

@@ -8,15 +8,15 @@ public:
 
 
 
-	BigInteger(std::string number) : digit(number) {}
+	BigInteger(std::string number) : digit(std::move(number)) {}
 
 
 
-	BigInteger(BigInteger&& other) : digit(std::move(other.digit)) {}
+	BigInteger(BigInteger&& other) noexcept : digit(std::move(other.digit)) {}
 
 
 
-	BigInteger& operator=(BigInteger&& other)
+	BigInteger& operator=(BigInteger&& other) noexcept
 	{
 		if (&other != this)
 		{
@@ -28,7 +28,7 @@ public:
 
 
 
-	BigInteger operator+(const BigInteger& other)
+	BigInteger operator+(const BigInteger& other) const
 	{
 		std::string result{};
 		size_t sizeA{ digit.size() };
@@ -54,7 +54,7 @@ public:
 
 
 
-	BigInteger operator*(int multiplier)
+	BigInteger operator*(int multiplier) const
 	{
 		std::string result{};
 		size_t size{ digit.size() };
@@ -83,7 +83,7 @@ public:
 
 
 private:
-	int charToDigit(char ch)
+	int charToDigit(char ch) const
 	{
 		unsigned int num = ch - '0';
 
@@ -92,7 +92,7 @@ private:
 
 
 
-	std::string& flip(std::string& str)
+	std::string& flip(std::string& str) const
 	{
 		size_t size{ str.size() };
 
